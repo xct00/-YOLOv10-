@@ -1,0 +1,8 @@
+前端：
+cd frontend_new
+pnpm dev
+
+后端：
+cd backend     
+conda activate v10
+python run.py

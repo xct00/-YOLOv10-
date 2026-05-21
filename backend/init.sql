@@ -1,0 +1,22 @@
+CREATE DATABASE IF NOT EXISTS rice_detection CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE rice_detection;
+
+CREATE TABLE IF NOT EXISTS users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(50) NOT NULL UNIQUE COMMENT '账户名',
+    nickname VARCHAR(50) NOT NULL COMMENT '昵称',
+    hashed_password VARCHAR(255) NOT NULL,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS detections (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    image_url VARCHAR(500) NOT NULL COMMENT '原始图片路径',
+    result_image_url VARCHAR(500) NOT NULL COMMENT '结果图片路径',
+    count INT DEFAULT 0 COMMENT '检测穗头数量',
+    confidence_avg FLOAT DEFAULT 0.0 COMMENT '平均置信度',
+    boxes JSON COMMENT '检测框数据',
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
